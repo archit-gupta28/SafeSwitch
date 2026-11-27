@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Safe-Switch: refurbished laptops and phones</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@600;700&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<!-- Each person edits only their own stylesheet. -->
+<link rel="stylesheet" href="css/base.css">      <!-- shared: colours, fonts, page layout -->
+<link rel="stylesheet" href="css/catalog.css">   <!-- Archit: filters and device list -->
+<link rel="stylesheet" href="css/detail.css">    <!-- K Sivasriram: detail window, scorecard, grade badge -->
+<link rel="stylesheet" href="css/warranty.css">  <!-- Praveen: warranty selector and order summary -->
+</head>
+<body>
+
+<header class="top">
+  <div class="top-inner">
+    <h1>Safe-Switch</h1>
+    <p>Refurbished laptops and phones. Every device is tested on 32 points and the results are shown before you pay.</p>
+  </div>
+</header>
+
+<main class="layout">
+  <!-- Filters, shown as a bar across the top (Archit) -->
+  <form id="filters" aria-label="Filter devices">
+    <label>Type
+      <select name="type">
+        <option value="">Laptops and phones</option>
+        <option value="laptop">Laptops</option>
+        <option value="phone">Phones</option>
+      </select>
+    </label>
+    <label>Brand <select name="brand"><option value="">Any brand</option></select></label>
+    <label>RAM
+      <select name="ram">
+        <option value="">Any</option><option value="4">4 GB</option><option value="6">6 GB</option>
+        <option value="8">8 GB</option><option value="16">16 GB</option>
+      </select>
+    </label>
+    <label>Storage (SSD or internal)
+      <select name="storage">
+        <option value="">Any</option><option value="64">64 GB</option><option value="128">128 GB</option>
+        <option value="256">256 GB</option><option value="512">512 GB</option>
+      </select>
+    </label>
+    <label>Processor tier
+      <select name="tier">
+        <option value="">Any</option><option>Entry</option><option>Mid</option><option>High</option>
+      </select>
+    </label>
+    <label class="wide">Budget: up to <output id="budgetText"></output>
+      <input type="range" name="budget" min="5000" max="50000" step="1000" value="50000">
+    </label>
+    <button type="button" id="reset" class="wide">Reset filters</button>
+  </form>
+
+  <!-- Device list (Archit) -->
+  <section aria-label="Devices">
+    <p id="count" aria-live="polite"></p>
+    <ul id="list"></ul>
+    <p id="empty" hidden>No devices match these filters. Raise the budget or reset the filters.</p>
+  </section>
+</main>
+
+<!-- Detail window (K Sivasriram builds the inside, Praveen fills the warranty slot) -->
+<dialog id="detail" aria-label="Device details"></dialog>
+
+<!-- Script order matters: data first, then the features, then the page starter. -->
+<script src="js/data.js"></script>
+<script src="js/detail.js"></script>
+<script src="js/warranty.js"></script>
+<script src="js/catalog.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>

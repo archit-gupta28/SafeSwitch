@@ -1,0 +1,89 @@
+:root {
+  --paper: #F3F5F9;
+  --surface: #FFFFFF;
+  --ink: #0F1B2D;
+  --muted: #566176;
+  --line: #DCE1EA;
+  --accent: #2447F5;
+  --band: #0F1B2D;
+  --good: #12805C;
+  --warn: #A86300;
+  --bad: #C2362B;
+  --on-tone: #FFFFFF;
+
+  --head: "Familjen Grotesk", "Trebuchet MS", sans-serif;
+  --body: "Manrope", "Segoe UI", Arial, sans-serif;
+
+  box-sizing: border-box;
+  padding-top: env(safe-area-inset-top, 0px);
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+html {
+  scroll-padding-top: env(safe-area-inset-top, 0px);
+  color-scheme: light;
+}
+
+*, *::before, *::after {
+  box-sizing: inherit;
+}
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font: 16px/1.5 var(--body);
+}
+
+h1, h2, h3 {
+  font-family: var(--head);
+  line-height: 1.15;
+  margin: 0;
+}
+
+button, select, input {
+  font: inherit;
+  color: inherit;
+}
+
+:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.top {
+  background: var(--band);
+  color: #FFFFFF;
+}
+
+.top-inner {
+  max-width: 72rem;
+  margin: 0 auto;
+  padding: 2.5rem 1.25rem 4rem;
+}
+
+.top h1 {
+  font-size: clamp(2.2rem, 6vw, 3.4rem);
+  font-weight: 700;
+}
+
+.top p {
+  margin: .6rem 0 0;
+  max-width: 36rem;
+  color: #C5CDDD;
+  font-size: 1.05rem;
+}
+
+.layout {
+  max-width: 72rem;
+  margin: -2.2rem auto 0;
+  padding: 0 1.25rem 3rem;
+  display: grid;
+  gap: 1.5rem;
+}
+
+.specs {
+  margin: .2rem 0 0;
+  color: var(--muted);
+  font-size: .92rem;
+}

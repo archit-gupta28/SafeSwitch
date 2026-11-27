@@ -1,0 +1,22 @@
+/* Praveen: warranty selector, price total and order summary. */
+
+.plans { display: grid; gap: .6rem; border: 0; padding: 0; margin: 0; }
+.plan { display: flex; gap: .7rem; align-items: flex-start; padding: .8rem; cursor: pointer;
+        border: 1px solid var(--line); border-radius: 12px; }
+.plan input { accent-color: var(--accent); margin-top: .3rem; }
+.plan:has(input:checked) { border: 2px solid var(--accent); padding: calc(.8rem - 1px);
+                           background: color-mix(in srgb, var(--accent) 8%, transparent); }
+.plan span { display: block; color: var(--muted); font-size: .9rem; }
+
+/* Hidden from the screen but still read aloud by screen readers */
+.sr-only { position: absolute; left: -9999px; }
+
+.total { display: flex; justify-content: space-between; align-items: center; gap: 1rem;
+         margin-top: 1.25rem; font-size: 1.1rem; }
+.total strong { font: 700 1.7rem var(--head); }
+
+.reserve { width: 100%; margin-top: .8rem; padding: .85rem; cursor: pointer; font-weight: 700;
+           background: var(--accent); color: var(--on-tone); border: 0; border-radius: 999px; }
+.reserve:hover { filter: brightness(1.1); }
+#confirm { margin: .8rem 0 0; padding: .75rem; border-left: 4px solid var(--good);
+           background: var(--paper); border-radius: 0 8px 8px 0; }
